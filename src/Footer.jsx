@@ -1,39 +1,37 @@
-export default function Footer({ dados, logo }) {
+export default function Footer({ dados, logo, empresa }) {
   if (!dados) return null;
+  const ano = new Date().getFullYear();
 
   return (
     <footer className="footer-premium">
       <div className="footer-content">
-        
-        {/* Coluna 1: Marca e Descrição */}
         <div className="footer-brand">
-          <img src={logo} alt="Logo" className="footer-logo" />
+          <div className="marca">
+            <img src={logo} alt="" width="44" height="44" loading="lazy" />
+            <span>{empresa}</span>
+          </div>
           <p>{dados.descricao}</p>
         </div>
-        
-        {/* Coluna 2: Navegação Rápida */}
-        <div className="footer-links">
+
+        <nav className="footer-links" aria-label="Navegação do rodapé">
           <h3>Navegação</h3>
           <a href="#inicio">Início</a>
           <a href="#studio">O Studio</a>
           <a href="#contato">Localização</a>
-        </div>
-        
-        {/* Coluna 3: Redes e Contato */}
+        </nav>
+
         <div className="footer-social">
           <h3>Conecte-se</h3>
-          {dados.redesSociais.map((rede, index) => (
-            <a key={index} href={rede.url} target="_blank" rel="noreferrer">
+          {dados.redesSociais.map((rede) => (
+            <a key={rede.nome} href={rede.url} target="_blank" rel="noopener noreferrer">
               {rede.nome}
             </a>
           ))}
         </div>
-        
       </div>
 
-      {/* Linha Final: Direitos e Assinatura */}
       <div className="footer-bottom">
-        <p>{dados.direitos}</p>
+        <p>© {ano} {dados.direitos}</p>
         <p className="agencia-assinatura">
           Desenvolvido por <strong>Thales Soares</strong>
         </p>
