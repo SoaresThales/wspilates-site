@@ -1,17 +1,18 @@
-export default function Navbar({ logo }) {
+export default function Navbar({ logo, empresa, whatsapp }) {
   return (
-    <nav className="navbar">
-      <div className="logo-container">
-        <a href="#inicio" className="logo-container">
-        <img src={logo} alt="WS Pilates Logo" />
+    <header className="navbar">
+      <a href="#inicio" className="marca" aria-label={`${empresa} - início`}>
+        <img src={logo} alt="" width="44" height="44" />
+        <span>{empresa}</span>
       </a>
-      </div>
-      
-      <div className="nav-links">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">O Studio</a>
+
+      <nav className="nav-links" aria-label="Navegação principal">
+        <a href="#studio">O Studio</a>
         <a href="#contato">Localização</a>
-      </div>
-    </nav>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta">
+          Agendar
+        </a>
+      </nav>
+    </header>
   );
 }

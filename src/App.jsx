@@ -1,29 +1,38 @@
-import Hero from './Hero';
 import Navbar from './Navbar';
+import Hero from './Hero';
+import Diferenciais from './Diferenciais';
 import About from './About';
+import Cta from './Cta';
 import Location from './Location';
 import Footer from './Footer';
 import AIWhatsAppWidget from './AIWhatsAppWidget';
+import { linkWhatsapp } from './whatsapp';
 import dados from './data.json';
-import './index.css'; // Importamos o CSS aqui
 
 function App() {
-  const siteAtual = dados.pilates;
+  const site = dados.pilates;
+  const whatsapp = linkWhatsapp(site.telefone, site.whatsappMensagem);
+
   const variaveisCSS = {
-    '--fundo': siteAtual.tema.fundo,
-    '--primaria': siteAtual.tema.primaria,
-    '--texto': siteAtual.tema.texto,
-    '--bg-image': `url(${siteAtual.hero.fotoFundo})`
+    '--fundo': site.tema.fundo,
+    '--primaria': site.tema.primaria,
+    '--texto': site.tema.texto,
+    '--bg-image': `url(${site.hero.fotoFundo})`,
   };
 
   return (
-    <div style={variaveisCSS}> 
-      <Navbar logo={siteAtual.logoUrl} />
-      <Hero conteudo={siteAtual.hero} />
-      <About dados={siteAtual.sobre} />
-      <Location dados={siteAtual.localizacao} />
-      <Footer dados={siteAtual.rodape} logo={siteAtual.logoUrl} />
-      <AIWhatsAppWidget telefone={siteAtual.telefone} />
+    <div style={variaveisCSS}>
+      <a href="#conteudo" className="pular-conteudo">Pular para o conteúdo</a>
+      <Navbar logo={site.logoUrl} empresa={site.empresa} whatsapp={whatsapp} />
+      <main id="conteudo">
+        <Hero conteudo={site.hero} whatsapp={whatsapp} />
+        <Diferenciais itens={site.diferenciais} />
+        <About dados={site.sobre} empresa={site.empresa} />
+        <Cta dados={site.cta} whatsapp={whatsapp} />
+        <Location dados={site.localizacao} empresa={site.empresa} />
+      </main>
+      <Footer dados={site.rodape} logo={site.logoUrl} empresa={site.empresa} />
+      <AIWhatsAppWidget whatsapp={whatsapp} />
     </div>
   );
 }

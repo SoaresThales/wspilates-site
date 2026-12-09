@@ -1,21 +1,33 @@
-export default function Location({ dados }) {
-  const enderecoBusca = encodeURIComponent(dados.endereco);
+export default function Location({ dados, empresa }) {
+  const busca = encodeURIComponent(`${empresa}, ${dados.endereco}`);
+  const linkGoogleMaps = `https://www.google.com/maps/search/?api=1&query=${busca}`;
+  const linkWaze = `https://waze.com/ul?q=${encodeURIComponent(dados.endereco)}&navigate=yes`;
 
   return (
     <section id="contato" className="section">
       <h2>{dados.titulo}</h2>
-      <p style={{ marginBottom: '30px', opacity: 0.8 }}>{dados.endereco}</p>
-      
+      <address className="endereco">{dados.endereco}</address>
+
+      <div className="rotas">
+        <a href={linkGoogleMaps} target="_blank" rel="noopener noreferrer" className="btn-rota">
+          <img src="/maps.png" alt="" width="24" height="24" loading="lazy" />
+          Abrir no Google Maps
+        </a>
+        <a href={linkWaze} target="_blank" rel="noopener noreferrer" className="btn-rota">
+          <img src="/waze.png" alt="" width="24" height="24" loading="lazy" />
+          Abrir no Waze
+        </a>
+      </div>
+
       <div className="map-wrapper">
-        
-        <iframe 
-          title="Mapa da Localização"
-          src={`https://maps.google.com/maps?q=${enderecoBusca}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+        <iframe
+          title={`Mapa com a localização do ${empresa}`}
+          src={dados.mapaEmbed}
           className="mapa-iframe"
-          allowFullScreen="" 
-          loading="lazy">
-        </iframe>
-        
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
     </section>
   );
